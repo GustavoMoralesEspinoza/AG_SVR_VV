@@ -1,0 +1,16 @@
+terms:
+  use_voltage_penalty: true
+  use_q_pv: true
+  use_losses: true
+  use_reverse_flow: false
+  use_transformer_loading: false
+  use_tap_movement: true
+
+weights:
+  voltage_unique_buses: 1.0
+  voltage_bus_hours: 1.0
+  q_pv: 0.1
+  losses: 0.1
+  reverse_flow: 0.1
+  transformer_loading: 0.1
+  tap_movement: 0.1

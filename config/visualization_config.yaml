@@ -1,0 +1,9 @@
+figure_format: png
+dpi: 300
+save_figures: true
+show_figures: false
+network_layout: spring
+plot_voltage_limits: true
+plot_zones: true
+plot_pvs: true
+plot_regulators: true

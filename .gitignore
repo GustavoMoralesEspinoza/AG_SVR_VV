@@ -1,0 +1,44 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+ENV/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribución / empaquetado
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Outputs generados (resultados de corridas)
+outputs/runs/
+outputs/figures/
+outputs/reports/
+outputs/tables/
+
+# Archivos de IDE / editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Variables de entorno locales
+.env
+.env.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Jupyter (si aplica)
+.ipynb_checkpoints/

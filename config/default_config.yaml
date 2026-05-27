@@ -1,0 +1,37 @@
+case:
+  name: "example_case"
+  base_dss_path: null
+  der_dss_path: null
+  frequency_hz: 60
+  simulation_mode: "daily"
+  simulation_hours: 24
+
+opendss:
+  interface: "py_dss_interface"
+  controlmode: "STATIC"
+  compile_on_load: false
+  redirect_der_file: true
+
+voltage_limits:
+  vmin: 0.96
+  vmax: 1.03
+
+controls:
+  oltc:
+    enabled: true
+    name: null
+  svrs:
+    enabled: true
+    names: []
+  volt_var:
+    enabled: true
+    zones_mode: "svr_based"
+    deadband_low: 1.00
+    deadband_high_initial: 1.01
+    pf_min: 0.90
+
+segmentation:
+  method: "svr_based"
+
+outputs:
+  run_root: "outputs/runs"

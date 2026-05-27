@@ -1,0 +1,8 @@
+population_size: 20
+generations: 30
+crossover_rate: 0.90
+mutation_rate: 0.01
+elitism: true
+seed: null
+bits_per_gene: 3
+crossover_type: gene_aligned

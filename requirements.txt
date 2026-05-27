@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+py-dss-interface
+
+# Optional/local dependency used only when engine="pyconsensus".
+# The code imports either:
+#   from PyConsensus.PyConsensusUSP import PyConsensusUSP
+# or:
+#   from PyConsensusUSP import PyConsensusUSP
+# Keep the PyConsensus source/module available on PYTHONPATH if that engine is used.
