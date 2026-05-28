@@ -50,7 +50,7 @@ def normalize_bus_name(bus_name: str | None) -> str | None:
     parts = str(bus_name).split(".")
     while len(parts) > 1 and parts[-1].isdigit():
         parts.pop()
-    return ".".join(parts)
+    return ".".join(parts).lower()
 
 
 @dataclass

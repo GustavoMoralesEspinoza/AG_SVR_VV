@@ -42,6 +42,15 @@ device_mapping:
   phase_suffixes: ["a", "b", "c"]
   allow_unmapped_regcontrols: true
 
+network_coordinates:
+  enabled: true
+  file_path: null
+  format: "csv"
+  required: false
+  bus_column: "bus"
+  x_column: "x"
+  y_column: "y"
+
 outputs:
   run_root: "outputs/runs"
 
@@ -52,3 +61,4 @@ debug:
   print_startup_commands: true
   print_extraction_summary: true
   print_device_mapping_summary: true
+  print_segmentation_summary: true

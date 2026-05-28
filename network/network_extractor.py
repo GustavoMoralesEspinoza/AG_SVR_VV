@@ -75,11 +75,12 @@ class NetworkExtractor:
         lines: list[LineData] = []
         collection = getattr(self.dss, "lines", None)
         for name in self._iterate_collection(collection):
+            name_str = str(name)
             lines.append(
                 LineData(
-                    name=str(name),
-                    bus1=self._as_str(self._safe_get(collection, ("bus1",), default=None)),
-                    bus2=self._as_str(self._safe_get(collection, ("bus2",), default=None)),
+                    name=name_str,
+                    bus1=self._as_str(self._query_or_property(collection, name_str, "Line", "bus1", ())),
+                    bus2=self._as_str(self._query_or_property(collection, name_str, "Line", "bus2", ())),
                     phases=self._as_int(self._safe_get(collection, ("phases", "num_phases"), default=None)),
                     length=self._as_float(self._safe_get(collection, ("length",), default=None)),
                     units=self._safe_get(collection, ("units",), default=None),
@@ -157,7 +158,7 @@ class NetworkExtractor:
             loads.append(
                 LoadData(
                     name=str(name),
-                    bus1=self._as_str(self._safe_get(collection, ("bus1",), default=None)),
+                    bus1=self._as_str(self._query_or_property(collection, str(name), "Load", "bus1", ("bus1",))),
                     phases=self._as_int(self._safe_get(collection, ("phases",), default=None)),
                     kv=self._as_float(self._safe_get(collection, ("kv",), default=None)),
                     kw=self._as_float(self._safe_get(collection, ("kw",), default=None)),
@@ -208,28 +209,23 @@ class NetworkExtractor:
         if collection is None:
             return []
 
-        names = self._safe_get(collection, ("all_names", "names"), default=None)
-        if names:
+        count = self._as_int(self._safe_get(collection, ("count",), default=0)) or 0
+        if count > 0 and hasattr(collection, "first"):
             collected = []
-            for name in names:
-                self._set_collection_name(collection, name)
-                collected.append(str(name))
+            index = self._call(collection.first)
+            while index:
+                name = self._safe_get(collection, ("name",), default=None)
+                if name is not None:
+                    collected.append(str(name))
+                if not hasattr(collection, "next"):
+                    break
+                index = self._call(collection.next)
             return collected
 
-        count = self._as_int(self._safe_get(collection, ("count",), default=0)) or 0
-        if count <= 0 or not hasattr(collection, "first"):
+        names = self._safe_get(collection, ("all_names", "names"), default=None)
+        if not names:
             return []
-
-        collected = []
-        index = self._call(collection.first)
-        while index:
-            name = self._safe_get(collection, ("name",), default=None)
-            if name is not None:
-                collected.append(str(name))
-            if not hasattr(collection, "next"):
-                break
-            index = self._call(collection.next)
-        return collected
+        return [str(name) for name in names]
 
     def _set_active_bus(self, bus_name: str) -> None:
         circuit = getattr(self.dss, "circuit", None)

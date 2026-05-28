@@ -76,6 +76,18 @@ def run_phase04(config_path: str | Path, verbose: bool = True):
     return run_phase_04_device_mapping(config_path=config_path, verbose=verbose)
 
 
+def run_phase05(config_path: str | Path, verbose: bool = True):
+    """Run PHASE_05 network segmentation if the phase implementation exists."""
+
+    try:
+        from segmentation.svr_based_segmentation import run_phase_05_network_segmentation
+    except ImportError:
+        print_step("PHASE_05 network segmentation function not available yet.", phase_name="MAIN", enabled=True)
+        return None
+
+    return run_phase_05_network_segmentation(config_path=config_path, verbose=verbose)
+
+
 def run_all(config_path: str | Path, verbose: bool = True) -> dict[str, Any]:
     """Run the currently supported early-phase checks in sequence."""
 
@@ -83,6 +95,7 @@ def run_all(config_path: str | Path, verbose: bool = True) -> dict[str, Any]:
     results["phase02"] = run_phase02(config_path=config_path, verbose=verbose)
     results["phase03"] = run_phase03(config_path=config_path, verbose=verbose)
     results["phase04"] = run_phase04(config_path=config_path, verbose=verbose)
+    results["phase05"] = run_phase05(config_path=config_path, verbose=verbose)
     return results
 
 
@@ -92,7 +105,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Controlled runner for modular AG project phases.")
     parser.add_argument(
         "--phase",
-        choices=("phase02", "phase03", "phase04", "all"),
+        choices=("phase02", "phase03", "phase04", "phase05", "all"),
         default="phase02",
         help="Phase to run.",
     )
@@ -126,6 +139,8 @@ def main() -> None:
             run_phase03(args.config, verbose=verbose)
         elif args.phase == "phase04":
             run_phase04(args.config, verbose=verbose)
+        elif args.phase == "phase05":
+            run_phase05(args.config, verbose=verbose)
         elif args.phase == "all":
             run_all(args.config, verbose=verbose)
         else:

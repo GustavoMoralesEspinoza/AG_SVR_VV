@@ -15,6 +15,8 @@ class BusData:
     kv_base: float | None = None
     nodes: list[int] = field(default_factory=list)
     num_nodes: int | None = None
+    x: float | None = None
+    y: float | None = None
 
 
 @dataclass

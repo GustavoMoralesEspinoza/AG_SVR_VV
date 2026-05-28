@@ -310,3 +310,72 @@ Comandos de prueba:
 Proximos pasos:
 
 - PHASE_05_NETWORK_SEGMENTATION: usar candidatos SVR y topologia para construir zonas de red y asignar buses, PVSystems y Loads.
+
+## 2026-05-27 - PHASE_05_NETWORK_SEGMENTATION
+
+Objetivo:
+
+- Implementar segmentacion inicial por candidatos SVR, construir grafo de red, asignar buses, PVSystems y Loads a zonas, y cargar coordenadas opcionales de buses.
+
+Archivos creados:
+
+- `docs/PHASE_05_NETWORK_SEGMENTATION.md`
+
+Archivos modificados:
+
+- `segmentation/zone_model.py`
+- `segmentation/svr_based_segmentation.py`
+- `segmentation/zone_assignment.py`
+- `network/network_model.py`
+- `config/default_config.yaml`
+- `config/cases/rcso1307.yaml`
+- `main.py`
+- `docs/IMPLEMENTATION_LOG.md`
+
+Dataclasses creadas:
+
+- `NetworkZone`
+- `ZoneMappingResult`
+
+Metodos implementados:
+
+- `SVRBasedSegmenter.build_graph()`
+- `SVRBasedSegmenter.identify_source_bus()`
+- `SVRBasedSegmenter.identify_svr_boundary_buses()`
+- `SVRBasedSegmenter.segment_by_svr()`
+- `SVRBasedSegmenter.assign_buses_to_zones()`
+- `SVRBasedSegmenter.run()`
+- `SVRBasedSegmenter.export_segmentation()`
+- `assign_pvs_to_zones()`
+- `assign_loads_to_zones()`
+- `load_bus_coordinates()`
+- `run_phase_05_network_segmentation()`
+
+Soporte opcional de coordenadas:
+
+- Se agrego `network_coordinates` a configuraciones YAML.
+- RCSO1307 usa `data/feeders/RCSO1307/buscoords_cso.csv`.
+- Se soporta CSV con encabezado flexible o sin encabezado por posicion `bus,x,y`.
+
+Resultado de prueba RCSO1307:
+
+- Grafo: 3136 nodos y 2826 aristas.
+- Coordenadas cargadas: 21730 buses.
+- Zonas creadas: 1 zona fallback por falta de buses de frontera SVR confiables.
+- PVSystems asignados: 60.
+- Loads asignadas: 8912.
+- Unmapped PVSystems/Loads: 0.
+
+Notas tecnicas:
+
+- Se ajusto `network/network_extractor.py` para consultar directamente `Line.<name>.bus1/bus2`, porque la coleccion de lineas podia devolver el mismo par activo en algunas versiones de `py_dss_interface`.
+- Se normalizan buses en minusculas para evitar fallos de asignacion por diferencias de case entre buses, PVSystems, Loads y coordenadas.
+
+Comandos de prueba:
+
+- `.\.venv\Scripts\python.exe -m compileall main.py network segmentation utils`
+- `.\.venv\Scripts\python.exe main.py --phase phase05 --config config/cases/rcso1307.yaml --verbose`
+
+Proximos pasos:
+
+- PHASE_06_INITIAL_VISUALIZATION: graficar topologia, PVSystems, reguladores candidatos y zonas usando coordenadas cuando esten disponibles.
