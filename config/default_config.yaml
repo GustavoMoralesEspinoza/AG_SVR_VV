@@ -20,9 +20,12 @@ controls:
   oltc:
     enabled: true
     name: null
+    regcontrol_name: null
+    transformer_name: null
   svrs:
     enabled: true
     names: []
+    regcontrol_names: []
   volt_var:
     enabled: true
     zones_mode: "svr_based"
@@ -33,5 +36,19 @@ controls:
 segmentation:
   method: "svr_based"
 
+device_mapping:
+  mode: "manual_or_auto"
+  group_regcontrol_phases: true
+  phase_suffixes: ["a", "b", "c"]
+  allow_unmapped_regcontrols: true
+
 outputs:
   run_root: "outputs/runs"
+
+debug:
+  verbose: true
+  print_phase_summary: true
+  print_loaded_config: true
+  print_startup_commands: true
+  print_extraction_summary: true
+  print_device_mapping_summary: true

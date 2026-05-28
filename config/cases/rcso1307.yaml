@@ -1,0 +1,54 @@
+case:
+  name: "RCSO1307"
+  base_dss_path: "../../data/feeders/RCSO1307/DU_1_Master_391_CSO_RCSO1307.dss"
+  der_dss_path: "../../data/feeders/RCSO1307/cenario_GD.dss"
+  frequency_hz: 60
+  simulation_mode: "daily"
+  simulation_hours: 24
+
+opendss:
+  interface: "py_dss_interface"
+  controlmode: "STATIC"
+  compile_on_load: false
+  redirect_der_file: true
+
+voltage_limits:
+  vmin: 0.96
+  vmax: 1.03
+
+controls:
+  oltc:
+    enabled: true
+    name: null
+    regcontrol_name: null
+    transformer_name: null
+  svrs:
+    enabled: true
+    names: []
+    regcontrol_names: []
+  volt_var:
+    enabled: true
+    zones_mode: "svr_based"
+    deadband_low: 1.00
+    deadband_high_initial: 1.01
+    pf_min: 0.90
+
+segmentation:
+  method: "svr_based"
+
+device_mapping:
+  mode: "manual_or_auto"
+  group_regcontrol_phases: true
+  phase_suffixes: ["a", "b", "c"]
+  allow_unmapped_regcontrols: true
+
+outputs:
+  run_root: "outputs/runs"
+
+debug:
+  verbose: true
+  print_phase_summary: true
+  print_loaded_config: true
+  print_startup_commands: true
+  print_extraction_summary: true
+  print_device_mapping_summary: true

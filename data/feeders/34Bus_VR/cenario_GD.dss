@@ -1,0 +1,25 @@
+!Archivo con 150% de Pentracion de PV
+
+New Loadshape.Irrad npts=24 interval=1 mult=[0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0405 0.1765 0.3196 0.4678 0.5717 0.6405 0.6253 0.5329 0.4006 0.2329 0.0707 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000]
+New Tshape.Temp npts=24 interval=1 temp=[14.57 14.23 13.93 13.66 13.39 13.22 13.04 13.02 14.50 16.93 18.92 20.52 21.66 22.34 22.63 22.53 21.93 20.80 19.06 17.62 16.68 15.94 15.41 14.96]
+
+New XYCurve.Eff npts=4 xarray=[0.1 0.2 0.4 1.0] yarray=[1 1 1 1]
+New XYCurve.FatorPvsT npts=4 xarray=[0 20 40 60] yarray=[1 1 1 1]
+
+New PVSystem.PV_0 Phases=3 Bus1=862 Pmpp=185.00 kV=24.900 kVA=203.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_1 Phases=3 Bus1=812 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_2 Phases=3 Bus1=830 Pmpp=185.00 kV=24.900 kVA=203.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_3 Phases=3 Bus1=828 Pmpp=300.00 kV=24.900 kVA=330.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_4 Phases=3 Bus1=848 Pmpp=75.00 kV=24.900 kVA=82.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_5 Phases=3 Bus1=854 Pmpp=750.00 kV=24.900 kVA=825.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_6 Phases=3 Bus1=846 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_7 Phases=3 Bus1=812r Pmpp=75.00 kV=24.900 kVA=82.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_8 Phases=3 Bus1=812r Pmpp=185.00 kV=24.900 kVA=203.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_9 Phases=3 Bus1=808 Pmpp=75.00 kV=24.900 kVA=82.50 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_10 Phases=3 Bus1=802 Pmpp=300.00 kV=24.900 kVA=330.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_11 Phases=3 Bus1=800 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_12 Phases=3 Bus1=830 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_13 Phases=3 Bus1=852 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_14 Phases=3 Bus1=812 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_15 Phases=3 Bus1=844 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes
+New PVSystem.PV_16 Phases=3 Bus1=848 Pmpp=40.00 kV=24.900 kVA=44.00 effcurve=Eff P-TCurve=FatorPvsT daily=Irrad Tdaily=Temp pf=0.9 wattpriority=yes

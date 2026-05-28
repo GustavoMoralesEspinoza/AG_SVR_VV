@@ -1,6 +1,7 @@
 numpy
 pandas
 matplotlib
+pyyaml
 py-dss-interface
 
 # Optional/local dependency used only when engine="pyconsensus".

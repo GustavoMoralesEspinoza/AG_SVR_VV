@@ -1,0 +1,27 @@
+new TCC_Curve.Curva_IT_101 npts=8 c_array=(1.0   1.5   1.7   2.0   2.5   3.0   6.0   10.0)
+~                        t_array=(0.140 0.036 0.025 0.022 0.018 0.016 0.015 0.015)
+new TCC_Curve.Curva_IT_133 npts=7 c_array=(1.0  10.0  15.0  25.0  35.0  50.0  100.0)
+~                        t_array=(14.0 0.16  0.09  0.052 0.042 0.039 0.039)
+//------------------------------------//
+//Fusível
+//--------------------------------------------//
+New Fuse.FU1 MonitoredObj = line.L4  MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU2 MonitoredObj = line.L8  MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU3 MonitoredObj = line.L12 MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU4 MonitoredObj = line.L26 MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU5 MonitoredObj = line.L28 MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU6 MonitoredObj = line.L17 MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+New Fuse.FU7 MonitoredObj = line.L20 MonitoredTerm = 1  Fusecurve=TLINK ratedcurrent=200 enabled = false ! 65T fuse
+
+//------------------------------------//
+//Religadores
+//--------------------------------------------//
+New Recloser.REL1 MonitoredObj = line.L1 monitoredterm=1 switchedterm=1 delay=0.042 enabled = false 
+~ numfast=1 phasefast=Curva_IT_101 phasedelayed=Curva_IT_133 phasetrip=200 tdphfast=1 tdphdelayed=1
+~ shots=4 recloseintervals=(2, 2, 5)
+New Recloser.REL2 MonitoredObj = line.L24 monitoredterm=1 switchedterm=1 delay=0.042 enabled = false 
+~ numfast=1 phasefast=Curva_IT_101 phasedelayed=Curva_IT_133 phasetrip=200 tdphfast=1 tdphdelayed=1
+~ shots=4 recloseintervals=(2, 2, 5)
+New Recloser.REL3 MonitoredObj = line.L16 monitoredterm=1 switchedterm=1 delay=0.042 enabled = false 
+~ numfast=1 phasefast=Curva_IT_101 phasedelayed=Curva_IT_133 phasetrip=200 tdphfast=1 tdphdelayed=1
+~ shots=4 recloseintervals=(2, 2, 5)

@@ -42,3 +42,6 @@ desktop.ini
 
 # Jupyter (si aplica)
 .ipynb_checkpoints/
+
+# Etapas de Implementación
+docs/

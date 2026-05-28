@@ -146,3 +146,167 @@ Validaciones implementadas:
 Proximos pasos:
 
 - PHASE_03_NETWORK_EXTRACTION: conectar de forma controlada la interfaz OpenDSS y extraer buses, ramas y elementos principales sin mezclar esta logica con el AG.
+
+## 2026-05-27 - PHASE_03_NETWORK_EXTRACTION
+
+Objetivo:
+
+- Implementar la extraccion inicial de inventarios de red desde OpenDSS usando `py_dss_interface`, compilando el caso base y redirigiendo el archivo DER/PV si corresponde, sin ejecutar `solve`, simulacion diaria, optimizacion, segmentacion, fitness ni cambios de controles.
+
+Archivos creados:
+
+- `docs/PHASE_03_NETWORK_EXTRACTION.md`
+
+Archivos modificados:
+
+- `config/default_config.yaml`
+- `network/dss_interface.py`
+- `network/network_model.py`
+- `network/network_extractor.py`
+- `utils/logging_utils.py`
+- `docs/IMPLEMENTATION_LOG.md`
+
+Clases creadas o completadas:
+
+- `DSSInterface`
+- `BusData`
+- `LineData`
+- `TransformerData`
+- `RegControlData`
+- `PVSystemData`
+- `LoadData`
+- `NetworkModel`
+- `NetworkExtractor`
+
+Extracciones implementadas:
+
+- Buses.
+- Lines.
+- Transformers.
+- RegControls.
+- PVSystems.
+- Loads.
+- Resumen de conteos mediante `NetworkModel.summary()`.
+
+Decisiones tomadas:
+
+- Usar `py_dss_interface` solo dentro de `initialize_engine()`, evitando dependencia pesada al importar modulos.
+- Ejecutar unicamente comandos de arranque `compile` y `redirect`.
+- No ejecutar `solve`, `Set mode=daily`, bucles horarios ni cambios de control.
+- Agregar impresion controlada con `verbose/debug` mediante funciones simples en `utils/logging_utils.py`.
+- Exportar datos iniciales en CSV y resumen JSON bajo `outputs/runs/phase_03_network_extraction/initial_data/` cuando no se indique otra carpeta.
+- Mantener extraccion robusta: campos no disponibles quedan como `null` en vez de detener toda la fase.
+
+Validacion realizada:
+
+- `.\.venv\Scripts\python.exe -m compileall network utils`
+
+Proximos pasos:
+
+- PHASE_04_DEVICE_MAPPING: mapear dispositivos controlables y DER/PV, diferenciando OLTC, SVRs y ubicaciones electricas utiles para segmentacion posterior.
+
+## 2026-05-27 - PHASE_03B_MAIN_RUNNER_AND_CASE_CONFIG
+
+Objetivo:
+
+- Crear un runner principal para ejecutar pruebas controladas de fases tempranas y agregar una configuracion real para el alimentador RCSO1307.
+
+Archivos creados:
+
+- `main.py`
+- `config/cases/rcso1307.yaml`
+- `docs/PHASE_03B_MAIN_RUNNER_AND_CASE_CONFIG.md`
+
+Archivos modificados:
+
+- `utils/logging_utils.py`
+- `requirements.txt`
+- `docs/IMPLEMENTATION_LOG.md`
+
+Configuracion agregada para RCSO1307:
+
+- DSS base: `data/feeders/RCSO1307/DU_1_Master_391_CSO_RCSO1307.dss`
+- DSS DER/PV: `data/feeders/RCSO1307/cenario_GD.dss`
+- YAML: `config/cases/rcso1307.yaml`
+- `compile_on_load: false`
+- `redirect_der_file: true`
+
+Decisiones tomadas:
+
+- Usar `main.py` como punto unico para pruebas controladas por fase.
+- Mantener `main.py` como orquestador sin implementar logica interna de extraccion.
+- Agregar `print_list()` a `utils/logging_utils.py` para imprimir comandos de arranque de forma consistente.
+- Declarar `pyyaml` en `requirements.txt` porque `CaseLoader` usa YAML.
+- Silenciar consultas internas de extraccion en `DSSInterface.query()` para mantener la salida verbose enfocada en comandos de arranque y resumen.
+- Confirmar que el archivo master principal usa extension `.dss`.
+- No modificar versiones antiguas ni mover archivos a `archive/`.
+
+Comandos de prueba:
+
+- `python main.py --phase phase02 --config config/cases/rcso1307.yaml --verbose`
+- `python main.py --phase phase03 --config config/cases/rcso1307.yaml --verbose`
+- `python main.py --phase all --config config/cases/rcso1307.yaml --verbose`
+
+Validacion realizada:
+
+- `.\.venv\Scripts\python.exe -m compileall main.py network utils`
+
+Proximos pasos:
+
+- PHASE_04_DEVICE_MAPPING: identificar y mapear OLTC, SVRs, PVSystems y cargas sin implementar aun segmentacion ni controles optimizables.
+
+## 2026-05-27 - PHASE_04_DEVICE_MAPPING
+
+Objetivo:
+
+- Implementar el mapeo inicial de RegControls, candidatos OLTC/SVR, PVSystems y Loads usando `NetworkModel` de PHASE_03, sin segmentacion, controles, fitness, AG ni simulacion diaria.
+
+Archivos creados:
+
+- `docs/PHASE_04_DEVICE_MAPPING.md`
+
+Archivos modificados:
+
+- `network/device_mapper.py`
+- `config/default_config.yaml`
+- `config/cases/rcso1307.yaml`
+- `main.py`
+- `docs/IMPLEMENTATION_LOG.md`
+
+Dataclasses creadas:
+
+- `RegControlGroup`
+- `MappedControlDevice`
+- `ControlDeviceMap`
+- `PVMapping`
+- `LoadMapping`
+- `DeviceMappingResult`
+
+Metodos implementados:
+
+- `infer_regcontrol_group_name()`
+- `normalize_bus_name()`
+- `DeviceMapper.group_regcontrols()`
+- `DeviceMapper.map_oltc()`
+- `DeviceMapper.map_svrs()`
+- `DeviceMapper.map_pvs()`
+- `DeviceMapper.map_loads()`
+- `DeviceMapper.map_all()`
+- `DeviceMapper.export_mapping()`
+- `run_phase_04_device_mapping()`
+
+Configuracion agregada:
+
+- Campos manuales opcionales para `controls.oltc`.
+- Campos manuales opcionales para `controls.svrs`.
+- Seccion `device_mapping`.
+- Flag `debug.print_device_mapping_summary`.
+
+Comandos de prueba:
+
+- `.\.venv\Scripts\python.exe -m compileall main.py network utils`
+- `.\.venv\Scripts\python.exe main.py --phase phase04 --config config/cases/rcso1307.yaml --verbose`
+
+Proximos pasos:
+
+- PHASE_05_NETWORK_SEGMENTATION: usar candidatos SVR y topologia para construir zonas de red y asignar buses, PVSystems y Loads.
